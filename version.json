@@ -1,7 +1,7 @@
-  {
-  "version": "1.264",
-  "notes": "Резервный сервер OTA на GitHub, исправления ручника, напряжения и /recovery",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/firmware.bin",
+{
+  "version": "1.266",
+  "notes": "Исправлен косяк с ручником\nНовые карты расхода ABC\nТест деплоя",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.266.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft"
 }

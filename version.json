@@ -1,7 +1,7 @@
 {
-  "version": "1.270",
-  "notes": "Логи по Off()",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.270.bin",
+  "version": "1.271",
+  "notes": "1.271\n- добавлен маршрут GET /api/sysinfo и вкладка «Система» в веб-интерфейсе: сила сигнала Wi-Fi (RSSI/канал/клиенты/MAC/IP/таймер), RAM (Heap/MinFree/MaxAlloc), LittleFS (занято/свободно/список файлов), Flash/OTA-раздел, Chip ID, температура кристалла ESP32 (temperatureRead), аптайм, причина сброса, статус I2C (PCF8574/24C128) и выгрузка системного отчёта (.txt)",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.271.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft"
 }

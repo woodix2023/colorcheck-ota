@@ -1,7 +1,10 @@
 {
-  "version": "1.281",
-  "notes": "- для датчика уровня омывайки (PCF8574 0x20, P4) добавлена симметричная задержка подтверждения 5 секунд (WASHER_CONFIRM_MS = 5000 мс) на срабатывание и снятие тревоги (защита от плескания жидкости в бачке и кратковременных наводок)\n- перед чтением P4 в ReadPort() добавлена проверка I2C ACK адреса 0x20 (исключает ложный 0 при одиночном сбое шины), а при переключении WL / wl_type в вебе корректно сбрасываются таймер подтверждения, иконка и убран прямой вызов I2C из async_tcp",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.281.bin",
+  "version": "1.282",
+  "notes": "- умное пакетное OTA-обновление с раздельным определением новизны Прошивки, Веб-интерфейса (LittleFS) и Экрана Nextion (.tft):\n• в 24C128 (адреса 530..548) сохраняются 8-символьные SHA256-хэши установленных LittleFS и Nextion .tft (RAM-кэш installedFsHash / installedTftHash)\n• /api/ota/check читает поля fw_hash / fs_hash / tft_hash из version.json и возвращает раздельные флаги fwNew, fsNew, tftNew\n• добавлен маршрут POST /api/ota/BatchStart для последовательной установки выбранных галочками компонентов (LittleFS -> Nextion .tft -> Firmware) за один проход с одной финальной перезагрузкой; поддержаны параметры hash= и noreboot=1 в /update и /api/tft/chunk для пакетного обновления через JS-мост браузера\n• добавлен вход в режим обновления по Wi-Fi без удержания нижней кнопки (POST /api/ota/enter_mode + одноразовый флаг в RTC_NOINIT_ATTR, переживающий ESP.restart() и сбрасываемый при старте)",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.282.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
-  "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft"
+  "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
+  "fw_hash": "c73bf183",
+  "fs_hash": "50045ee8",
+  "tft_hash": "eb18a819"
 }

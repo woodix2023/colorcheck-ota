@@ -1,10 +1,10 @@
 {
-  "version": "1.282",
-  "notes": "- умное пакетное OTA-обновление с раздельным определением новизны Прошивки, Веб-интерфейса (LittleFS) и Экрана Nextion (.tft):\n• в 24C128 (адреса 530..548) сохраняются 8-символьные SHA256-хэши установленных LittleFS и Nextion .tft (RAM-кэш installedFsHash / installedTftHash)\n• /api/ota/check читает поля fw_hash / fs_hash / tft_hash из version.json и возвращает раздельные флаги fwNew, fsNew, tftNew\n• добавлен маршрут POST /api/ota/BatchStart для последовательной установки выбранных галочками компонентов (LittleFS -> Nextion .tft -> Firmware) за один проход с одной финальной перезагрузкой; поддержаны параметры hash= и noreboot=1 в /update и /api/tft/chunk для пакетного обновления через JS-мост браузера\n• добавлен вход в режим обновления по Wi-Fi без удержания нижней кнопки (POST /api/ota/enter_mode + одноразовый флаг в RTC_NOINIT_ATTR, переживающий ESP.restart() и сбрасываемый при старте)\n• в режиме OTA (нижняя кнопка или автопереход) контроллер подключается в чистом режиме WIFI_STA без одновременного SoftAP 192.168.1.80 (устраняет конфликт подсетей с роутерами 192.168.1.x и ускоряет подключение); резервная точка colorcheck поднимается только по истечении 30-секундного таймаута, а сохранённая сеть больше не перебивается резервной точкой \"Audi\"",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.282.bin",
+  "version": "1.283",
+  "notes": "Обновление Color Check v1.283",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.283.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
-  "fw_hash": "0d14f4e9",
-  "fs_hash": "8930018d",
+  "fw_hash": "8eaf2231",
+  "fs_hash": "67445728",
   "tft_hash": "eb18a819"
 }

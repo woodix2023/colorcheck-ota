@@ -1,7 +1,7 @@
 {
-  "version": "1.278",
-  "notes": "- буззер на GPIO 4 (пассивный CMT-8503-90-SMT-TR) переведён с digitalWrite() на аппаратную генерацию меандра 3100 Гц (скважность 50%) через LEDC с совместимостью Arduino-ESP32 2.x и 3.x (buzzerToneOn / buzzerToneOff)\n- обновлены BeepSound(), read_door(), handleParameterChange(), setup() и Off() для гарантированного отключения LEDC и перевода GPIO 4 в LOW в паузах",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.278.bin",
+  "version": "1.279",
+  "notes": "- исправлена потеря реакции на концевик двери (DOOR, GPIO 36) после автоотключения Wi-Fi (WiFi.mode(WIFI_OFF)):\n• добавлено мажоритарное чтение readDoorPinFiltered() (5 выборок через 25 мкс) и интеграторный антидребезг (0..8 по 20 мс) с защитой от 80-нс LOW-помех GPIO 36 (ESP32 Errata 3.11 при переключении питания SAR ADC после отключения Wi-Fi)\n• в setup() и после WiFi.mode(WIFI_OFF) добавлены pinMode(DOOR, INPUT) и удержание питания ADC (adc_power_acquire() на ESP-IDF 4.x)\n• в read_door() добавлен сброс count_sound = 1 и prev_msspeed = millis() при каждом новом открытии двери, а также флаг doorPageActive для защиты страницы двери от команд скрытия значка Wi-Fi и преждевременного returnToMainPage()",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.279.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft"
 }

@@ -1,7 +1,7 @@
 {
-  "version": "1.276",
-  "notes": "- оптимизация Flash (с сохранением HTTPS/Яндекс.Диск/GitHub OTA и стандартной таблицы разделов):\n• расшифровка 84 кодов ошибок ЭБУ вынесена из check_errors() в веб-интерфейс (index.html); ESP32 отдаёт массив кодов JSON и защиту от переполнения buffer_errors\n• удалена внутренняя библиотека EEPROM.h: учётные данные Wi-Fi перенесены во внешнюю EEPROM 24C128 (адреса 430..528) с RAM-кэшем без лишних I2C-чтений\n• удалена библиотека mDNS.h (доступ по IP 192.168.1.80 / IP роутера)\n• JSON-маршруты (/api/state, /api/sysinfo, /api/ecu, /api/fuel/capture, /api/ds/scan, /api/ds/assign, /api/ota/status, /api/brightness/adc, /api/errors/read) переведены со String-конкатенаций на потоковый AsyncResponseStream (printf) и общие хелперы printEcuJson / printDsZonesJson",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.276.bin",
+  "version": "1.277",
+  "notes": "- добавлена поддержка 3 резервных анимированных страниц открытия двери в Nextion: picdoor == 6 -> page 19, picdoor == 7 -> page 20, picdoor == 8 -> page 21 (цвета 0..5 сохраняют статичную page 12)\n- вынесен единый хелпер openDoorScreen() в read_door() с защитой от повторной отправки page при первом открытии двери (без перезапуска анимации) и ограничением picdoor в диапазоне 0..8",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.277.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft"
 }

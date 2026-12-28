@@ -1,7 +1,7 @@
 {
-  "version": "1.279",
-  "notes": "- исправлена потеря реакции на концевик двери (DOOR, GPIO 36) после автоотключения Wi-Fi (WiFi.mode(WIFI_OFF)):\n• добавлено мажоритарное чтение readDoorPinFiltered() (5 выборок через 25 мкс) и интеграторный антидребезг (0..8 по 20 мс) с защитой от 80-нс LOW-помех GPIO 36 (ESP32 Errata 3.11 при переключении питания SAR ADC после отключения Wi-Fi)\n• в setup() и после WiFi.mode(WIFI_OFF) добавлены pinMode(DOOR, INPUT) и удержание питания ADC (adc_power_acquire() на ESP-IDF 4.x)\n• в read_door() добавлен сброс count_sound = 1 и prev_msspeed = millis() при каждом новом открытии двери, а также флаг doorPageActive для защиты страницы двери от команд скрытия значка Wi-Fi и преждевременного returnToMainPage()",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.279.bin",
+  "version": "1.281",
+  "notes": "- для датчика уровня омывайки (PCF8574 0x20, P4) добавлена симметричная задержка подтверждения 5 секунд (WASHER_CONFIRM_MS = 5000 мс) на срабатывание и снятие тревоги (защита от плескания жидкости в бачке и кратковременных наводок)\n- перед чтением P4 в ReadPort() добавлена проверка I2C ACK адреса 0x20 (исключает ложный 0 при одиночном сбое шины), а при переключении WL / wl_type в вебе корректно сбрасываются таймер подтверждения, иконка и убран прямой вызов I2C из async_tcp",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.281.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft"
 }

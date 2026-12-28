@@ -1,7 +1,7 @@
 {
-  "version": "1.277",
-  "notes": "- добавлена поддержка 3 резервных анимированных страниц открытия двери в Nextion: picdoor == 6 -> page 19, picdoor == 7 -> page 20, picdoor == 8 -> page 21 (цвета 0..5 сохраняют статичную page 12)\n- вынесен единый хелпер openDoorScreen() в read_door() с защитой от повторной отправки page при первом открытии двери (без перезапуска анимации) и ограничением picdoor в диапазоне 0..8",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.277.bin",
+  "version": "1.278",
+  "notes": "- буззер на GPIO 4 (пассивный CMT-8503-90-SMT-TR) переведён с digitalWrite() на аппаратную генерацию меандра 3100 Гц (скважность 50%) через LEDC с совместимостью Arduino-ESP32 2.x и 3.x (buzzerToneOn / buzzerToneOff)\n- обновлены BeepSound(), read_door(), handleParameterChange(), setup() и Off() для гарантированного отключения LEDC и перевода GPIO 4 в LOW в паузах",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.278.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft"
 }

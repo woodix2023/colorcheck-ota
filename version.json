@@ -5,6 +5,6 @@
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
   "fw_hash": "c73bf183",
-  "fs_hash": "50045ee8",
+  "fs_hash": "140d3581",
   "tft_hash": "eb18a819"
 }

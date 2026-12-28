@@ -1,10 +1,10 @@
 {
-  "version": "1.283",
-  "notes": "Обновление Color Check v1.283",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.283.bin",
+  "version": "1.284",
+  "notes": "- автоматический переход браузера смартфона на динамический IP-адрес БК после входа в режим OTA через 3 независимых маяка с обязательным участием Яндекс.Диска:\n• Маяк 1: Яндекс.Диск REST API (cloud-api.yandex.net -> beacon_<ChipID>.json в публичной папке 9StkdrbNf5GtHQ, работает в сетях с белыми списками без VPN)\n• Маяк 2: http://share.wood-ix.ru/cc_beacon.php\n• Маяк 3: https://ru.wood-ix.ru/cc_beacon.php\n- одноразовая метка сессии (nonce + Unix-время ts) передаётся через POST /api/ota/enter_mode в RTC_NOINIT_ATTR и публикуется в фоновой задаче FreeRTOS (OtaBeacon, 12 КБ) с короткими таймаутами (2.5 с) и освобождением TLS RAM\n- в GET /api/state добавлены поля chip_id, ota_nonce и CORS-заголовок Access-Control-Allow-Origin: * для контрольной проверки свежести IP перед автоматическим редиректом",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.284.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
-  "fw_hash": "8eaf2231",
-  "fs_hash": "67445728",
+  "fw_hash": "7fe7cd56",
+  "fs_hash": "e4676c3c",
   "tft_hash": "eb18a819"
 }

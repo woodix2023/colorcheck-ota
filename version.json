@@ -1,10 +1,10 @@
 {
-  "version": "1.284",
-  "notes": "- автоматический переход браузера смартфона на динамический IP-адрес БК после входа в режим OTA через 3 независимых маяка с обязательным участием Яндекс.Диска:\n• Маяк 1: Яндекс.Диск REST API (cloud-api.yandex.net -> beacon_<ChipID>.json в публичной папке 9StkdrbNf5GtHQ, работает в сетях с белыми списками без VPN)\n• Маяк 2: http://share.wood-ix.ru/cc_beacon.php\n• Маяк 3: https://ru.wood-ix.ru/cc_beacon.php\n- одноразовая метка сессии (nonce + Unix-время ts) передаётся через POST /api/ota/enter_mode в RTC_NOINIT_ATTR и публикуется в фоновой задаче FreeRTOS (OtaBeacon, 12 КБ) с короткими таймаутами (2.5 с) и освобождением TLS RAM\n- в GET /api/state добавлены поля chip_id, ota_nonce и CORS-заголовок Access-Control-Allow-Origin: * для контрольной проверки свежести IP перед автоматическим редиректом",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.284.bin",
+  "version": "1.285",
+  "notes": "- защита IP-адреса и экрана обновления (mode == 3) от открытия двери: в read_door() при mode == 3 блокируется переход на страницу двери и returnToMainPage(), а отображаемый IP периодически удерживается в t1000\n- маяк Яндекс.Диска переведён на передачу IP через имя маркера в подпапке _beacon (/colorcheck-ota/_beacon/ip_<ChipID>_<nonce>_<IP>_<ts>) одним HTTPS-запросом PUT без скачивания тела файла браузером (полностью убирает блокировку CORS на downloader.disk.yandex.ru / storage.yandex.net) + автоочистка прошлой метки\n- в otaBeaconTask() добавлены стартовая пауза 2 с (на поднятие NAT/DNS телефона), до 4 повторных попыток с интервалом 3 с и живая диагностика каналов beacon_diag (Y / S / R) в /api/state, /api/sysinfo и t0\n- добавлен встроенный генератор QR-кода (QR Version 2-L, 25x25, без внешних библиотек и правки .tft) с отрисовкой ссылки http://<IP>/update прямо на экране Nextion (fill с горизонтальным объединением полос) при подключении к внешней сети в режиме OTA",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.285.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
-  "fw_hash": "7fe7cd56",
-  "fs_hash": "e4676c3c",
+  "fw_hash": "19fa4aec",
+  "fs_hash": "6017da91",
   "tft_hash": "eb18a819"
 }

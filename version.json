@@ -4,7 +4,8 @@
   "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.287.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
-  "fw_hash": "0f9c3c83",
-  "fs_hash": "ae8bad4a",
+  "manual_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/color_check_audi_manual.pdf",
+  "fw_hash": "3a6a3b26",
+  "fs_hash": "d99be711",
   "tft_hash": "eb18a819"
 }

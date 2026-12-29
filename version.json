@@ -1,10 +1,10 @@
 {
-  "version": "1.286",
-  "notes": "- удалена фоновая задача otaBeaconTask и связанные HTTPS/TLS-публикации маяков на старте OTA (исключены пики потребления RAM/тока на 2–3-й секунде после подключения к смартфону; остаётся автономный QR-код + IP на экране БК)\n- усилена стабильность Wi-Fi STA в режиме OTA: убран принудительный WiFi.disconnect(true) перед стартом, добавлены WiFi.persistent(false), WiFi.setAutoReconnect(true), снижение мощности передатчика до WIFI_POWER_15dBm и WiFi.setHostname(HOSTNAME)\n- добавлен обработчик событий WiFi.onEvent() с фиксацией кода причины отключения (wifi_sta_disconnected.reason), автопереподключением при обрыве в режиме OTA (wifistate == 1), перерисовкой QR-кода при смене IP и выводом кода причины отключения в t0 (D:<код> / R:<код> / O:<код>) и в /api/state + /api/sysinfo",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.286.bin",
+  "version": "1.287",
+  "notes": "- для датчика уровня омывайки (PCF8574 0x20, P4) жёсткий сброс 5-секундного таймера (WASHER_CONFIRM_MS) заменён на устойчивый к дребезгу контактов интеграторный счётчик (washerIntCnt 0..30 при периоде ReadPort() 100 мс -> порог ~3 с на срабатывание и снятие тревоги без полного обнуления при одиночных провалах/всплесках)\n- обновление интегратора омывайки выполняется только при подтверждённом I2C ACK расширителя 0x20; в /api/sysinfo добавлены поля washer_cnt и washer_conf для контроля фильтра",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.287.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
-  "fw_hash": "51235c77",
-  "fs_hash": "824cc940",
+  "fw_hash": "0f9c3c83",
+  "fs_hash": "ae8bad4a",
   "tft_hash": "eb18a819"
 }

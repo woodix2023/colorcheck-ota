@@ -1,11 +1,11 @@
 {
-  "version": "1.287",
-  "notes": "- для датчика уровня омывайки (PCF8574 0x20, P4) жёсткий сброс 5-секундного таймера (WASHER_CONFIRM_MS) заменён на устойчивый к дребезгу контактов интеграторный счётчик (washerIntCnt 0..30 при периоде ReadPort() 100 мс -> порог ~3 с на срабатывание и снятие тревоги без полного обнуления при одиночных провалах/всплесках)\n- обновление интегратора омывайки выполняется только при подтверждённом I2C ACK расширителя 0x20; в /api/sysinfo добавлены поля washer_cnt и washer_conf для контроля фильтра",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.287.bin",
+  "version": "1.288",
+  "notes": "- скорректировано расположение и размер QR-кода OTA в стиле Modern (style == 0): квадрат 132x132 px (scale=4, белая рамка 16 px) опущен на y=96..228 (x=54..186), ниже строки IP в t1000 и выше строки TripA/TripB, без перекрытия расхода слева и значка Wi-Fi справа",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.288.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
   "manual_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/color_check_audi_manual.pdf",
-  "fw_hash": "3a6a3b26",
-  "fs_hash": "802996c6",
+  "fw_hash": "22a6bd7a",
+  "fs_hash": "052065a7",
   "tft_hash": "eb18a819"
 }

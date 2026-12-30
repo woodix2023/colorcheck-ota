@@ -1,11 +1,11 @@
 {
-  "version": "1.288",
-  "notes": "- скорректировано расположение и размер QR-кода OTA в стиле Modern (style == 0): квадрат 132x132 px (scale=4, белая рамка 16 px) опущен на y=96..228 (x=54..186), ниже строки IP в t1000 и выше строки TripA/TripB, без перекрытия расхода слева и значка Wi-Fi справа",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.288.bin",
+  "version": "1.289",
+  "notes": "- доработана логика открытой двери при включении зажигания и в движении (read_door()):\n• при старте с открытой дверью (adoor == olddoor2) выставляется count_sound = 1 — унифицированное время показа 9 с (3 цикла по 3 с) вместо 12 с\n• добавлен хелпер triggerDoorAlertSound(): ровно 3 звуковых сигнала (0 / 3 / 6 с) для DFPlayer и буззера; убран лишний 4-й запуск трека 002 на DFPlayer в момент автовозврата на главный экран (count_sound == 4)\n• добавлен единый хелпер isMainScreenNotBlockedByDoor() (!doorPageActive && (adoor == 1 || count_sound >= 4 || mode == 3)) для loop(), SPEED(), TEMP(), ReadPort(), handleHandbrake(), showAlarmText() и отложенного Wi-Fi — после 9-секундного автовозврата главный экран полноценно инициализируется и отображает скорость/тревоги даже с незакрытой дверью, а последующее закрытие двери не вызывает лишнего мигания страницы",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.289.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
   "manual_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/color_check_audi_manual.pdf",
-  "fw_hash": "22a6bd7a",
-  "fs_hash": "052065a7",
+  "fw_hash": "7521ced9",
+  "fs_hash": "179d3a2f",
   "tft_hash": "eb18a819"
 }

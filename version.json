@@ -1,11 +1,11 @@
 {
-  "version": "1.289",
-  "notes": "- доработана логика открытой двери при включении зажигания и в движении (read_door()):\n• при старте с открытой дверью (adoor == olddoor2) выставляется count_sound = 1 — унифицированное время показа 9 с (3 цикла по 3 с) вместо 12 с\n• добавлен хелпер triggerDoorAlertSound(): ровно 3 звуковых сигнала (0 / 3 / 6 с) для DFPlayer и буззера; убран лишний 4-й запуск трека 002 на DFPlayer в момент автовозврата на главный экран (count_sound == 4)\n• добавлен единый хелпер isMainScreenNotBlockedByDoor() (!doorPageActive && (adoor == 1 || count_sound >= 4 || mode == 3)) для loop(), SPEED(), TEMP(), ReadPort(), handleHandbrake(), showAlarmText() и отложенного Wi-Fi — после 9-секундного автовозврата главный экран полноценно инициализируется и отображает скорость/тревоги даже с незакрытой дверью, а последующее закрытие двери не вызывает лишнего мигания страницы",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.289.bin",
+  "version": "1.290",
+  "notes": "- доработан режим стрелочных часов (page 10, page_mode == 1):\n• добавлен сброс page_mode = 0 в returnToMainPage() и openDoorScreen() (если data_mode != 10)\n• при page_mode == 1 заблокирована вся прямая отрисовка pic/picq/cir/cirs/vis/draw поверх часов в ReadPort(), TEMP(), updateSoundIconOnNextion(), handleParameterChange(), showAlarmText() и loop() (включая отключение Wi-Fi)\n• выход со страницы часов (page 10) переведён на короткий клик любой кнопки (UP / DOWN / RESET) со сбросом состояний кнопок при входе и выходе; прежний выход по удержанию RESET удалён",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.290.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
   "manual_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/color_check_audi_manual.pdf",
-  "fw_hash": "7521ced9",
-  "fs_hash": "179d3a2f",
-  "tft_hash": "eb18a819"
+  "fw_hash": "b54db1be",
+  "fs_hash": "ec99d390",
+  "tft_hash": "0048690d"
 }

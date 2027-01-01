@@ -1,11 +1,11 @@
 {
-  "version": "1.290",
-  "notes": "- доработан режим стрелочных часов (page 10, page_mode == 1):\n• добавлен сброс page_mode = 0 в returnToMainPage() и openDoorScreen() (если data_mode != 10)\n• при page_mode == 1 заблокирована вся прямая отрисовка pic/picq/cir/cirs/vis/draw поверх часов в ReadPort(), TEMP(), updateSoundIconOnNextion(), handleParameterChange(), showAlarmText() и loop() (включая отключение Wi-Fi)\n• выход со страницы часов (page 10) переведён на короткий клик любой кнопки (UP / DOWN / RESET) со сбросом состояний кнопок при входе и выходе; прежний выход по удержанию RESET удалён",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.290.bin",
+  "version": "1.291",
+  "notes": "- устранено ложное появление иконки резерва топлива (p8 в Modern / pic 189,98,36 в Classic) при включении зажигания с нормальным уровнем бака:\n• начальные значения lowfuel и oldlowfuel установлены в 1 (норма) вместо 0 (тревога)\n• в initFuelBeforeWifi() добавлена защита от log(0) и сразу вычисляются фактические lowfuel и oldlowfuel по стартовому замеру ADC2\n• в loop() вызов FUEL() перенесён перед ReadPort(), а в returnToMainPage() (oldlowfuel = !lowfuel) и стартовом блоке pic_sound < 2 добавлена явная синхронизация видимости p8 (vis p8,0 / vis p8,1)",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.291.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
   "manual_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/color_check_audi_manual.pdf",
-  "fw_hash": "b54db1be",
-  "fs_hash": "ec99d390",
+  "fw_hash": "954d5609",
+  "fs_hash": "846b588b",
   "tft_hash": "0048690d"
 }

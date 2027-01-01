@@ -1,11 +1,11 @@
 {
-  "version": "1.291",
-  "notes": "- устранено ложное появление иконки резерва топлива (p8 в Modern / pic 189,98,36 в Classic) при включении зажигания с нормальным уровнем бака:\n• начальные значения lowfuel и oldlowfuel установлены в 1 (норма) вместо 0 (тревога)\n• в initFuelBeforeWifi() добавлена защита от log(0) и сразу вычисляются фактические lowfuel и oldlowfuel по стартовому замеру ADC2\n• в loop() вызов FUEL() перенесён перед ReadPort(), а в returnToMainPage() (oldlowfuel = !lowfuel) и стартовом блоке pic_sound < 2 добавлена явная синхронизация видимости p8 (vis p8,0 / vis p8,1)",
-  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.291.bin",
+  "version": "1.301",
+  "notes": "- улучшен режим Авто K-Line (mode == 6) с полным сохранением всех рабочих ручных режимов (0..4) и профилей моторов:\n• добавлен профиль ECU_PROF_TRS_LONG (расширенный пакет TRS >= 52 байт на базе Е2) со скорингом TRS vs Bosch/M73\n• добавлен sanity-check каналов (Uборт, ТОЖ, ДПДЗ) с автосбросом кэша EEPROM 422 при смене ЭБУ/прошивки\n• добавлен автоперебор скорости UART2 (10400 / 38400 / 57600 бод) с кэшированием рабочей скорости\n• добавлены пользовательские поправки СТРОГО для mode == 6 (EEPROM 550..573, сигнатура 0xC6): kline_fuel_corr, kline_rpm_scale, kline_speed_corr, kline_temp_offset, kline_volt_offset, kline_profile_lock и калькулятор расхода по чеку (/api/fuel/calibrate mode=kline_refuel)\n• исправлен тип To1 (byte -> int16_t) для корректного отображения отрицательной температуры ОЖ без переполнения",
+  "url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/1.301.bin",
   "fs_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/littlefs.bin",
   "tft_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/nextion.tft",
   "manual_url": "https://raw.githubusercontent.com/woodix2023/colorcheck-ota/main/color_check_audi_manual.pdf",
-  "fw_hash": "954d5609",
-  "fs_hash": "846b588b",
+  "fw_hash": "5d34ba39",
+  "fs_hash": "f3bfc04c",
   "tft_hash": "0048690d"
 }
